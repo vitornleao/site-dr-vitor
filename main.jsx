@@ -251,7 +251,7 @@ function App() {
                 <CalendarDays className="icon-gold" />
                 <h3>Hospital CMO</h3>
                 <p>Rua Nazário Ribeiro, Quadra 23, Lote 05, Setor Augusto José Valente I, Posse-GO, 73900-000.</p>
-                <p><strong>Contato do Hospital CMO:</strong> (62) 99828-8727</p>
+                <p><strong>Contato do Hospital CMO:</strong> (62) 99829-8727</p>
                 <div className="map-wrap">
                   <iframe
                     title="Mapa Hospital CMO"
