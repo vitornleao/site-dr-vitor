@@ -231,12 +231,13 @@ function App() {
             <div className="location-grid">
               <div className="card location-card">
                 <MapPin className="icon-gold" />
-                <h3>Clínica Nara Brito</h3>
+                <h3>Consultório Dr. Vitor</h3>
+                <p><strong>Local:</strong> Nara Brito Estética Avançada</p>
                 <p>Rua 19 de Julho, Qd 26, Lt 10, Casa 02, S/N, Setor Augusto José Valente, Posse-GO, 73900-000.</p>
                 <p><strong>WhatsApp para agendamento:</strong> (62) 99818-0208</p>
                 <div className="map-wrap">
                   <iframe
-                    title="Mapa Clínica Nara Brito"
+                    title="Mapa do Consultório Dr. Vitor"
                     src="https://www.google.com/maps?q=-14.089316,-46.363125&output=embed"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -286,7 +287,7 @@ function App() {
             <div>
               <p className="section-kicker gold">Agendamento</p>
               <h2>Dê o próximo passo para investigar sua dor com segurança.</h2>
-              <p>Para agendamentos, entre em contato pelo WhatsApp da Clínica Nara Brito.</p>
+              <p>Para agendamentos, entre em contato pelo WhatsApp do consultório.</p>
             </div>
 
             <a href={whatsappClinica} target="_blank" rel="noopener noreferrer" className="btn btn-light">

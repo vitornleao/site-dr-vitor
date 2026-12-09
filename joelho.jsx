@@ -4,7 +4,7 @@ import { MessageCircle, ShieldCheck, Syringe, Target, HeartPulse, Waves, Activit
 import "./style.css";
 import "./joelho.css";
 
-const CLINIC_PHONE = "5562998180208"; // WhatsApp da Clínica Nara Brito: (62) 99818-0208
+const CLINIC_PHONE = "5562998180208"; // WhatsApp do Consultório Dr. Vitor: (62) 99818-0208
 
 // CTA único: WhatsApp com mensagem pré-preenchida e identificação da origem (utm_source).
 function whatsappUrl() {
@@ -241,7 +241,7 @@ function App() {
             <div>
               <p className="section-kicker gold">Agendamento</p>
               <h2>Dê o primeiro passo: uma avaliação para entender a sua dor.</h2>
-              <p>Atendimento particular, com plano de acompanhamento individualizado. Clínica Nara Brito, Posse-GO.</p>
+              <p>Atendimento particular, com plano de acompanhamento individualizado. Consultório Dr. Vitor, Posse-GO.</p>
             </div>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-light">
               <MessageCircle size={18} /> Agendar pelo WhatsApp
@@ -256,7 +256,7 @@ function App() {
           <a href="https://drvitornleao.com.br/" target="_blank" rel="noopener noreferrer">Visite o site completo</a>
         </div>
         <div>Dr. Vitor Negreiro Leão • CRM-GO 22572 • CRM-DF 25086 • RQE 16089</div>
-        <div>Clínica Nara Brito — Rua 19 de Julho, Qd 26, Lt 10, Casa 02, Setor Augusto José Valente, Posse-GO</div>
+        <div>Consultório Dr. Vitor (Nara Brito Estética Avançada) — Rua 19 de Julho, Qd 26, Lt 10, Casa 02, S/N, Setor Augusto José Valente, Posse-GO, 73900-000</div>
         <div>{"LEAO & CARAZZAI SERVICOS MEDICOS LTDA • CNPJ 66.005.329/0001-53"}</div>
         <div>© {new Date().getFullYear()} — Todos os direitos reservados</div>
       </footer>
