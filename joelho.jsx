@@ -1,12 +1,13 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { MessageCircle, ShieldCheck, Syringe, Target, Waves, Activity, Stethoscope, Crosshair, ChevronRight, Award, BadgeCheck, ClipboardList, Droplet } from "lucide-react";
+import { MessageCircle, ShieldCheck, Target, Activity, Stethoscope, Crosshair, ChevronRight, Award, BadgeCheck, MapPin } from "lucide-react";
 import "./style.css";
 import "./joelho.css";
 
 const CLINIC_PHONE = "5562998180208"; // WhatsApp do Consultório Dr. Vitor: (62) 99818-0208
+const CMO_PHONE = "5562998298727";    // WhatsApp de agendamento do Hospital CMO: (62) 99829-8727
 
-// CTA único: WhatsApp com mensagem pré-preenchida e identificação da origem (utm_source).
+// WhatsApp do consultório com mensagem pré-preenchida. A origem só aparece quando o link traz utm_source.
 function whatsappUrl() {
   let origem = "";
   try {
@@ -15,34 +16,42 @@ function whatsappUrl() {
     const nomes = { instagram: "Instagram", meta: "Instagram", facebook: "Instagram", google: "Google", bio: "link da bio", whatsapp: "WhatsApp" };
     if (src) origem = ` (origem: ${nomes[src] || src})`;
   } catch (e) {}
-  const msg = `Olá! Vim pela página de infiltração guiada e gostaria de agendar uma avaliação.${origem}`;
+  const msg = `Olá! Gostaria de agendar uma avaliação do joelho com o Dr. Vitor no consultório.${origem}`;
   return `https://wa.me/${CLINIC_PHONE}?text=${encodeURIComponent(msg)}`;
 }
 
 const faq = [
   {
     q: "A infiltração dói?",
-    a: "O procedimento é realizado com anestesia local quando necessário e costuma ser bem tolerado. A orientação sobre desconforto e cuidados é individual, feita na consulta.",
+    a: "Você pode sentir uma picada ou pressão durante a aplicação. O desconforto varia de pessoa para pessoa. Antes do procedimento, explico o que esperar e avalio se é preciso usar anestesia local.",
   },
   {
     q: "Quando a infiltração é indicada?",
-    a: "A indicação é definida após avaliação clínica e de imagem, de forma individualizada — em geral quando as medidas iniciais não foram suficientes, em quadros como artrose, tendinopatias e bursites.",
+    a: "A decisão depende da causa da dor, do exame e do que já foi tentado. Nem toda dor no joelho precisa de infiltração.",
   },
   {
     q: "Como funciona o acompanhamento?",
-    a: "Depois da avaliação inicial, o caso passa a ser conduzido dentro de um plano individualizado: diagnóstico por imagem, procedimentos quando indicados, retornos programados e ajuste da conduta conforme a evolução.",
+    a: "Combinamos o que você quer alcançar. Ao longo do cuidado, avaliamos o que mudou e revemos os próximos passos conforme sua evolução.",
   },
   {
     q: "Quantas sessões são necessárias?",
-    a: "Depende do quadro e da conduta definida. O número de aplicações e a frequência dos retornos fazem parte do plano de acompanhamento, definido a partir da avaliação.",
+    a: "Não há um número fixo. A frequência depende do tratamento indicado e de como você evolui.",
   },
   {
     q: "Preciso de encaminhamento? Atende convênio?",
-    a: "Não é preciso encaminhamento: basta agendar pelo WhatsApp. O atendimento é particular, com consultas personalizadas.",
+    a: "No Consultório Dr. Vitor, a consulta é particular e não precisa de encaminhamento. Para informações sobre convênios no Hospital CMO, fale com o próprio hospital pelo contato abaixo.",
   },
   {
     q: "Atende só joelho?",
-    a: "O foco é o joelho, mas os procedimentos também são realizados em outras articulações, conforme avaliação.",
+    a: "O joelho é meu foco, mas também avalio outras queixas ortopédicas. Se sua queixa for em outra região, fale pelo WhatsApp para confirmar o atendimento.",
+  },
+  {
+    q: "Preciso levar exames?",
+    a: "Se já tiver exames ou relatórios, pode levá-los. Você não precisa fazer exames antes de marcar a consulta.",
+  },
+  {
+    q: "Tem ultrassom no consultório?",
+    a: "Sim. O ultrassom pode complementar a avaliação quando indicado, mas não esclarece todas as causas da dor.",
   },
 ];
 
@@ -57,12 +66,9 @@ function App() {
             <img src="/logo-header.png" alt="Logo Dr. Vitor Negreiro Leão" className="logo-header" />
             <div className="brand-text">
               <strong>Dr. Vitor Negreiro Leão</strong>
-              <span>Ortopedia • Joelho • Dor</span>
+              <span>Médico ortopedista • Joelho</span>
             </div>
           </div>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary lp-header-cta">
-            <MessageCircle size={16} /> Falar no WhatsApp
-          </a>
         </div>
       </header>
 
@@ -75,10 +81,11 @@ function App() {
               <p>Quando a dor começa a mudar o jeito como você anda, sobe escadas ou faz o que gosta, vale conversar sobre isso. Na consulta, vamos olhar para o joelho e para o que mais pode estar contribuindo para a dor.</p>
 
               <div className="actions">
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                {/* Leva aos locais de atendimento, onde o paciente escolhe entre o consultório e o Hospital CMO */}
+                <a href="#atendimento" className="btn btn-primary">
                   <MessageCircle size={18} /> Quero agendar uma consulta
                 </a>
-                <a href="#como-funciona" className="btn btn-outline-light">Conheça o atendimento</a>
+                <a href="#como-funciona" className="btn lp-hero-secondary">Conheça o atendimento</a>
               </div>
 
               <div className="hero-trust">
@@ -92,20 +99,8 @@ function App() {
               <img src="/dr-vitor.jpg" alt="Dr. Vitor Negreiro Leão, ortopedista" className="hero-photo" />
               <div className="hero-photo-caption">
                 <strong>Dr. Vitor Negreiro Leão</strong>
-                <span>Ortopedia • Joelho • Dor</span>
+                <span>Médico ortopedista • Joelho</span>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="seals-section">
-          <div className="container">
-            <p className="seals-title">Formação e titulação</p>
-            <div className="seals">
-              <div className="seal"><Award /><strong>Fellowship em Cirurgia do Joelho</strong><span>Hospital HOME — FIFA Medical Centre of Excellence</span></div>
-              <div className="seal"><BadgeCheck /><strong>TEOT 18877</strong><span>Título de Especialista em Ortopedia</span></div>
-              <div className="seal"><ShieldCheck /><strong>RQE 16089</strong><span>Registro de Qualificação de Especialista</span></div>
-              <div className="seal"><Stethoscope /><strong>SBOT e SBCJ</strong><span>Membro das sociedades</span></div>
             </div>
           </div>
         </section>
@@ -123,75 +118,42 @@ function App() {
           </div>
         </section>
 
-        <section id="como-funciona" className="section dark-section">
+        <section id="como-funciona" className="section dark-section lp-experience">
           <div className="container">
-            <p className="section-kicker gold">Como funciona</p>
-            <h2>Da avaliação ao acompanhamento do seu caso.</h2>
-            <div className="steps">
-              <div className="step"><span className="step-n">01</span><strong>Avaliação inicial</strong><p>Consulta e exame clínico para entender a origem da sua dor.</p></div>
-              <div className="step"><span className="step-n">02</span><strong>Plano de acompanhamento</strong><p>A partir da avaliação, é definido um plano individualizado para o seu caso.</p></div>
-              <div className="step"><span className="step-n">03</span><strong>Diagnóstico e procedimentos</strong><p>Ultrassom e procedimentos guiados acontecem dentro do plano, quando indicados.</p></div>
-              <div className="step"><span className="step-n">04</span><strong>Reavaliação e ajuste</strong><p>Retornos programados para acompanhar a evolução e ajustar a conduta.</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container">
-            <p className="section-kicker">O acompanhamento</p>
-            <h2>Cuidar da dor é um processo, não um episódio isolado.</h2>
-            <p className="dor-intro">Depois da avaliação inicial, o seu caso passa a ser conduzido dentro de um plano de acompanhamento individualizado. É nele que entram o diagnóstico por imagem, os procedimentos quando indicados e os retornos — com a conduta sendo revista conforme a sua evolução.</p>
-            <div className="proc-grid">
-              <div className="card proc-card"><ClipboardList /><h3>Plano individualizado</h3><p>Definição da conduta de acordo com o seu caso, sua rotina e seus objetivos.</p></div>
-              <div className="card proc-card"><Syringe /><h3>Procedimentos quando indicados</h3><p>Infiltrações e demais procedimentos realizados dentro do plano, com guia de imagem.</p></div>
-              <div className="card proc-card"><BadgeCheck /><h3>Retornos programados</h3><p>Consultas de acompanhamento para avaliar a evolução ao longo do tratamento.</p></div>
-              <div className="card proc-card"><Target /><h3>Ajuste da conduta</h3><p>O plano é revisto e ajustado conforme a resposta observada em cada retorno.</p></div>
-              <div className="card proc-card"><Stethoscope /><h3>Orientação continuada</h3><p>Orientações sobre carga, atividade física e cuidados no dia a dia.</p></div>
-            </div>
+            <p className="section-kicker gold">O acompanhamento</p>
+            <h2>Cuidar da dor é um processo</h2>
+            <p className="lp-followup">Não existe roteiro pronto. Cada plano nasce da avaliação e é construído com você, no seu ritmo. Meu compromisso é caminhar ao seu lado em cada etapa, rumo a um objetivo que faça sentido para a sua vida.</p>
             <div className="actions">
               <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                <MessageCircle size={18} /> Agendar avaliação pelo WhatsApp
+                <MessageCircle size={18} /> Quero agendar uma consulta
               </a>
             </div>
           </div>
         </section>
 
-        <section className="section">
+        <section className="section" aria-labelledby="precisao-titulo">
           <div className="container">
             <p className="section-kicker">Precisão</p>
-            <h2>Por que guiado por ultrassom?</h2>
+            <h2 id="precisao-titulo">Por que usar ultrassom para guiar a aplicação?</h2>
             <div className="why-grid">
-              <div className="credentials why-card">
-                <p className="credentials-title"><Target size={18} /> Visualização em tempo real</p>
-                <p>O ultrassom mostra a agulha e a estrutura durante a aplicação.</p>
-              </div>
-              <div className="credentials why-card">
-                <p className="credentials-title"><Syringe size={18} /> Maior precisão</p>
-                <p>A medicação é direcionada ao ponto avaliado, com controle do trajeto e da profundidade.</p>
-              </div>
-              <div className="credentials why-card">
-                <p className="credentials-title"><ShieldCheck size={18} /> No consultório</p>
-                <p>Realizado no próprio consultório, com anestesia local quando necessário, sem internação.</p>
-              </div>
+              <article className="card proc-card why-card"><Activity /><h3>Visualização em tempo real</h3><p>A imagem ajuda a acompanhar a agulha e a identificar a estrutura durante a aplicação.</p></article>
+              <article className="card proc-card why-card"><Crosshair /><h3>Mais precisão na aplicação</h3><p>O ultrassom ajuda a orientar o trajeto e a profundidade da agulha até a região avaliada.</p></article>
+              <article className="card proc-card why-card"><Stethoscope /><h3>No consultório</h3><p>Quando o procedimento pode ser feito no consultório, não é preciso internar. A necessidade de anestesia local é avaliada caso a caso.</p></article>
             </div>
           </div>
         </section>
 
-        <section className="section">
+        <section className="section lp-procedures" aria-labelledby="procedimentos-titulo">
           <div className="container">
             <p className="section-kicker">Procedimentos</p>
-            <h2>O que pode ser realizado, conforme indicação.</h2>
+            <h2 id="procedimentos-titulo">O que pode ser realizado, conforme indicação</h2>
+            <p className="dor-intro">A indicação de um procedimento é feita depois da avaliação. Antes de decidir, conversamos sobre benefícios, riscos e alternativas.</p>
             <div className="proc-grid">
-              <div className="card proc-card"><Syringe /><h3>Infiltração com corticoide</h3><p>Aplicação de anti-inflamatório na articulação ou ao redor de tendões e bursas, guiada por ultrassom, quando indicada após avaliação.</p></div>
-              <div className="card proc-card"><Activity /><h3>Viscossuplementação (ácido hialurônico)</h3><p>Aplicação intra-articular de ácido hialurônico, indicada em casos selecionados de artrose e condropatia.</p></div>
-              <div className="card proc-card"><Droplet /><h3>Plasma rico em plaquetas (PRP)</h3><p>Concentrado obtido do sangue do próprio paciente, usado como complemento ao tratamento da artrose do joelho, quando indicado após avaliação individualizada.</p></div>
-              <div className="card proc-card"><Target /><h3>Bloqueios, hidrodissecção e agulhamento</h3><p>Procedimentos guiados por ultrassom para dor de origem nervosa, tendínea ou muscular, com indicação individualizada.</p></div>
-              <div className="card proc-card"><Waves /><h3>Terapia por ondas de choque</h3><p>Tratamento não invasivo com ondas acústicas, indicado em tendinopatias e algumas dores crônicas.</p></div>
-            </div>
-            <div className="actions">
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                <MessageCircle size={18} /> Agendar avaliação pelo WhatsApp
-              </a>
+              <article className="card proc-card"><h3>Infiltração com corticoide</h3><p>Aplicação de um anti-inflamatório na articulação ou em estruturas próximas, como bursas e regiões ao redor de tendões, conforme a avaliação.</p></article>
+              <article className="card proc-card"><h3>Viscossuplementação (ácido hialurônico)</h3><p>Aplicação de ácido hialurônico dentro da articulação, que pode ser considerada em casos selecionados de artrose do joelho.</p></article>
+              <article className="card proc-card"><h3>Plasma rico em plaquetas (PRP)</h3><p>Preparado a partir do próprio sangue do paciente. Pode ser considerado como complemento ao tratamento da artrose do joelho em casos selecionados.</p></article>
+              <article className="card proc-card"><h3>Bloqueios, hidrodissecção e agulhamento</h3><p>São técnicas diferentes. A escolha depende da estrutura envolvida e do tipo de dor, que pode ter origem nervosa, tendínea ou muscular.</p></article>
+              <article className="card proc-card"><h3>Terapia por ondas de choque</h3><p>Tratamento sem agulhas que usa ondas acústicas e pode ser indicado em algumas condições dos tendões.</p></article>
             </div>
           </div>
         </section>
@@ -201,20 +163,26 @@ function App() {
             <p className="section-kicker">Quem vai te atender</p>
             <h2>Dr. Vitor Negreiro Leão</h2>
             <div className="lp-doctor">
-              <img src="/dr-vitor.jpg" alt="Dr. Vitor Negreiro Leão" />
               <div>
-                <p>Ortopedista com foco em joelho e em tratamento conservador da dor, com formação em cirurgia do joelho e em ultrassonografia musculoesquelética.</p>
+                <p>Médico ortopedista com foco em joelho, com formação em cirurgia do joelho e em ultrassonografia musculoesquelética.</p>
                 <ul>
                   <li>Fellowship em Cirurgia do Joelho — Hospital HOME, Brasília-DF (FIFA Medical Centre of Excellence)</li>
                   <li>Pós-graduação em Ultrassonografia Musculoesquelética — CETRUS, São Paulo</li>
                   <li>Membro da SBOT e da SBCJ • CRM-GO 22572 • RQE 16089</li>
                 </ul>
-                <div className="actions">
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                    <MessageCircle size={18} /> Agendar avaliação pelo WhatsApp
-                  </a>
-                </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="seals-section">
+          <div className="container">
+            <p className="seals-title">Formação e titulação</p>
+            <div className="seals">
+              <div className="seal"><Award /><strong>Fellowship em Cirurgia do Joelho</strong><span>Hospital HOME — FIFA Medical Centre of Excellence</span></div>
+              <div className="seal"><BadgeCheck /><strong>TEOT 18877</strong><span>Título de Especialista em Ortopedia</span></div>
+              <div className="seal"><ShieldCheck /><strong>RQE 16089</strong><span>Registro de Qualificação de Especialista</span></div>
+              <div className="seal"><Stethoscope /><strong>SBOT e SBCJ</strong><span>Membro das sociedades</span></div>
             </div>
           </div>
         </section>
@@ -234,16 +202,37 @@ function App() {
           </div>
         </section>
 
-        <section className="section cta-section">
-          <div className="container cta-card">
-            <div>
-              <p className="section-kicker gold">Agendamento</p>
-              <h2>Dê o primeiro passo: uma avaliação para entender a sua dor.</h2>
-              <p>Atendimento particular, com plano de acompanhamento individualizado. Consultório Dr. Vitor, Posse-GO.</p>
+        <section id="atendimento" className="section lp-attendance">
+          <div className="container">
+            <p className="section-kicker">Locais de atendimento</p>
+            <h2>Onde atendo em Posse-GO</h2>
+            <div className="lp-locations">
+              <article className="card lp-location lp-location-featured">
+                <p className="section-kicker">Consultório particular</p>
+                <h3>Consultório Dr. Vitor</h3>
+                <p><strong>Local:</strong> Nara Brito Estética Avançada.</p>
+                <p><strong>Terças à tarde.</strong> Rua 19 de Julho, Qd 26, Lt 10, Casa 02, s/n, Setor Augusto José Valente. CEP 73900-000, Posse-GO.</p>
+                <a href="https://maps.google.com/?q=-14.089316,-46.363125" target="_blank" rel="noopener noreferrer" className="lp-map-link" aria-label="Como chegar ao Consultório Dr. Vitor pelo Google Maps">
+                  <MapPin size={17} /> Como chegar
+                </a>
+                <p>WhatsApp de agendamento do consultório: (62) 99818-0208</p>
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  <MessageCircle size={18} /> Agendar no consultório
+                </a>
+              </article>
+              <article className="card lp-location lp-location-secondary">
+                <p className="section-kicker">Local de atendimento</p>
+                <h3>Hospital CMO</h3>
+                <p>Avenida Nazário Ribeiro, Quadra 23, Lote 05, Setor Augusto José Valente. CEP 73900-034, Posse-GO.</p>
+                <a href="https://maps.app.goo.gl/6dgRpvPSE5ho4Rr98" target="_blank" rel="noopener noreferrer" className="lp-map-link" aria-label="Como chegar ao Hospital CMO pelo Google Maps">
+                  <MapPin size={17} /> Como chegar
+                </a>
+                <p>WhatsApp de agendamento: (62) 99829-8727</p>
+                <a href={`https://wa.me/${CMO_PHONE}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  <MessageCircle size={16} /> Agendar pelo WhatsApp do CMO
+                </a>
+              </article>
             </div>
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-light">
-              <MessageCircle size={18} /> Agendar pelo WhatsApp
-            </a>
           </div>
         </section>
       </main>
@@ -254,14 +243,9 @@ function App() {
           <a href="https://drvitornleao.com.br/" target="_blank" rel="noopener noreferrer">Visite o site completo</a>
         </div>
         <div>Dr. Vitor Negreiro Leão • CRM-GO 22572 • RQE 16089</div>
-        <div>Consultório Dr. Vitor (Nara Brito Estética Avançada) — Rua 19 de Julho, Qd 26, Lt 10, Casa 02, S/N, Setor Augusto José Valente, Posse-GO, 73900-000</div>
+        <div>Posse-GO</div>
         <div>© {new Date().getFullYear()} — Todos os direitos reservados</div>
       </footer>
-
-      <a href={wa} target="_blank" rel="noopener noreferrer" className="whatsapp-float" aria-label="Agende pelo WhatsApp">
-        <MessageCircle size={26} />
-        <span>Agende no WhatsApp</span>
-      </a>
     </div>
   );
 }
