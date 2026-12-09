@@ -116,7 +116,6 @@ function App() {
             <h2>Você pode se beneficiar de uma avaliação se…</h2>
             <div className="signals">
               <div className="card signal"><Activity /><p>Dor no joelho que persiste há semanas</p></div>
-              <div className="card signal"><HeartPulse /><p>Artrose ou condropatia já diagnosticadas</p></div>
               <div className="card signal"><Stethoscope /><p>Tendinite ou bursite que não melhora</p></div>
               <div className="card signal"><Target /><p>Dor que limita caminhar, agachar ou treinar</p></div>
               <div className="card signal"><Crosshair /><p>Dor persistente em outra articulação</p></div>
@@ -143,7 +142,6 @@ function App() {
             <h2>Cuidar da dor é um processo, não um episódio isolado.</h2>
             <p className="dor-intro">Depois da avaliação inicial, o seu caso passa a ser conduzido dentro de um plano de acompanhamento individualizado. É nele que entram o diagnóstico por imagem, os procedimentos quando indicados e os retornos — com a conduta sendo revista conforme a sua evolução.</p>
             <div className="proc-grid">
-              <div className="card proc-card"><Activity /><h3>Diagnóstico por imagem</h3><p>Ultrassonografia musculoesquelética no consultório, para esclarecer a origem da dor.</p></div>
               <div className="card proc-card"><ClipboardList /><h3>Plano individualizado</h3><p>Definição da conduta de acordo com o seu caso, sua rotina e seus objetivos.</p></div>
               <div className="card proc-card"><Syringe /><h3>Procedimentos quando indicados</h3><p>Infiltrações e demais procedimentos realizados dentro do plano, com guia de imagem.</p></div>
               <div className="card proc-card"><BadgeCheck /><h3>Retornos programados</h3><p>Consultas de acompanhamento para avaliar a evolução ao longo do tratamento.</p></div>

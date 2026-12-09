@@ -88,6 +88,8 @@ h1 { margin: 22px 0 0; color: var(--blue); font-size: clamp(40px, 6vw, 66px); li
   /* Com 7 cards: 4 na primeira linha e 3 na segunda, sem card sobrando sozinho */
   .proc-grid > .proc-card:first-child:nth-last-child(7),
   .proc-grid > .proc-card:first-child:nth-last-child(7) ~ .proc-card:nth-child(-n+4) { grid-column: span 3; }
+  /* Com 5 cards: 3 na primeira linha e 2 na segunda */
+  .proc-grid > .proc-card:first-child:nth-last-child(5) ~ .proc-card:nth-child(n+4) { grid-column: span 6; }
 }
 @media (min-width: 861px) and (max-width: 1100px) {
   .proc-grid > .proc-card { grid-column: span 6; }

@@ -56,7 +56,7 @@
 .seal strong { display: block; margin-top: 10px; color: var(--blue); font-size: 15px; line-height: 1.3; }
 .seal span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
-.signals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 28px; }
+.signals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
 .signal { padding: 20px; border-radius: 20px; }
 .signal svg { color: var(--gold); width: 26px; height: 26px; }
 .signal p { margin: 10px 0 0; color: var(--blue); font-weight: 700; font-size: 15px; line-height: 1.4; }
