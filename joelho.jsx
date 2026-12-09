@@ -116,9 +116,9 @@ function App() {
             <h2>Você pode se beneficiar de uma avaliação se…</h2>
             <div className="signals">
               <div className="card signal"><Activity /><p>Dor no joelho que persiste há semanas</p></div>
-              <div className="card signal"><Stethoscope /><p>Tendinite ou bursite que não melhora</p></div>
+              <div className="card signal"><Stethoscope /><p>Inchaço, travamento ou sensação de falseio no joelho</p></div>
               <div className="card signal"><Target /><p>Dor que limita caminhar, agachar ou treinar</p></div>
-              <div className="card signal"><Crosshair /><p>Dor persistente em outra articulação</p></div>
+              <div className="card signal"><Crosshair /><p>Insegurança para voltar a caminhar ou praticar esporte</p></div>
             </div>
           </div>
         </section>
