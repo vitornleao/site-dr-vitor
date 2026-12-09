@@ -238,7 +238,7 @@ function App() {
                 <div className="map-wrap">
                   <iframe
                     title="Mapa do Consultório Dr. Vitor"
-                    src="https://www.google.com/maps?q=-14.089316,-46.363125&output=embed"
+                    src="https://www.google.com/maps?q=-14.0893366,-46.3632461&output=embed"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   ></iframe>
@@ -256,7 +256,7 @@ function App() {
                 <div className="map-wrap">
                   <iframe
                     title="Mapa Hospital CMO"
-                    src="https://www.google.com/maps?q=Centro+M%C3%A9dico+CMO,+Avenida+Naz%C3%A1rio+Ribeiro,+Quadra+23,+Lote+05,+Posse+-+GO,+73900-034&output=embed"
+                    src="https://www.google.com/maps?q=-14.0866219,-46.3642882&output=embed"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   ></iframe>
