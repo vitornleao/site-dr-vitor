@@ -250,12 +250,12 @@ function App() {
               <div className="card location-card">
                 <CalendarDays className="icon-gold" />
                 <h3>Hospital CMO</h3>
-                <p>Rua Nazário Ribeiro, Quadra 23, Lote 05, Setor Augusto José Valente I, Posse-GO, 73900-000.</p>
+                <p>Avenida Nazário Ribeiro, Quadra 23, Lote 05, Setor Augusto José Valente, Posse-GO, 73900-034.</p>
                 <p><strong>Contato do Hospital CMO:</strong> (62) 99829-8727</p>
                 <div className="map-wrap">
                   <iframe
                     title="Mapa Hospital CMO"
-                    src="https://www.google.com/maps?q=Rua+Naz%C3%A1rio+Ribeiro+Quadra+23+Setor+Augusto+Jos%C3%A9+Valente+Posse+GO+73900-000&output=embed"
+                    src="https://www.google.com/maps?q=Centro+M%C3%A9dico+CMO,+Avenida+Naz%C3%A1rio+Ribeiro,+Quadra+23,+Lote+05,+Posse+-+GO,+73900-034&output=embed"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   ></iframe>
