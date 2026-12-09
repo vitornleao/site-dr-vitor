@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { CalendarDays, MapPin, MessageCircle, Stethoscope, Activity, ChevronRight, Menu, X, GraduationCap, ShieldCheck, Syringe, Target, HeartPulse, Waves } from "lucide-react";
+import { CalendarDays, MapPin, MessageCircle, Stethoscope, Activity, ChevronRight, Menu, X, GraduationCap, ShieldCheck, Syringe, Target, HeartPulse, Waves, Droplet } from "lucide-react";
 import "./style.css";
 
 const whatsappClinica = "https://wa.me/message/VQ5TYYTEYKVLA1";
@@ -204,6 +204,7 @@ function App() {
             <div className="proc-grid">
               <div className="card proc-card"><Syringe /><h3>Infiltração com corticoide</h3><p>Aplicação de anti-inflamatório na articulação ou ao redor de tendões e bursas, guiada por ultrassom, quando indicada após avaliação.</p></div>
               <div className="card proc-card"><Activity /><h3>Viscossuplementação (ácido hialurônico)</h3><p>Aplicação intra-articular de ácido hialurônico, indicada em casos selecionados de artrose e condropatia.</p></div>
+              <div className="card proc-card"><Droplet /><h3>Plasma rico em plaquetas (PRP)</h3><p>Concentrado obtido do sangue do próprio paciente, usado como complemento ao tratamento da artrose do joelho e da epicondilite lateral do cotovelo, quando indicado após avaliação individualizada.</p></div>
               <div className="card proc-card"><HeartPulse /><h3>Ortobiológicos — aspirado de medula óssea (BMA)</h3><p>Uso de concentrado celular obtido da própria medula óssea do paciente, em lesões articulares e tendíneas selecionadas, conforme indicação.</p></div>
               <div className="card proc-card"><Target /><h3>Bloqueios, hidrodissecção e agulhamento</h3><p>Procedimentos guiados por ultrassom para dor de origem nervosa, tendínea ou muscular, com indicação individualizada.</p></div>
               <div className="card proc-card"><Waves /><h3>Terapia por ondas de choque</h3><p>Tratamento não invasivo com ondas acústicas, indicado em tendinopatias e algumas dores crônicas.</p></div>
