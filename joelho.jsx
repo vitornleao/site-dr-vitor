@@ -255,9 +255,8 @@ function App() {
           Quer conhecer todo o trabalho?{" "}
           <a href="https://drvitornleao.com.br/" target="_blank" rel="noopener noreferrer">Visite o site completo</a>
         </div>
-        <div>Dr. Vitor Negreiro Leão • CRM-GO 22572 • CRM-DF 25086 • RQE 16089</div>
+        <div>Dr. Vitor Negreiro Leão • CRM-GO 22572 • RQE 16089</div>
         <div>Consultório Dr. Vitor (Nara Brito Estética Avançada) — Rua 19 de Julho, Qd 26, Lt 10, Casa 02, S/N, Setor Augusto José Valente, Posse-GO, 73900-000</div>
-        <div>{"LEAO & CARAZZAI SERVICOS MEDICOS LTDA • CNPJ 66.005.329/0001-53"}</div>
         <div>© {new Date().getFullYear()} — Todos os direitos reservados</div>
       </footer>
 

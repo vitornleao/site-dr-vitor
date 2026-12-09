@@ -301,7 +301,7 @@ function App() {
       <footer className="footer">
         <img src="/logo-footer.png" alt="Logo Dr. Vitor Negreiro Leão" />
         <p>Instagram: <a href={instagram} target="_blank" rel="noopener noreferrer">@drvitornleao</a></p>
-        <p>© {new Date().getFullYear()} Dr. Vitor Negreiro Leão. CRM-GO 22572 • CRM-DF 25086</p>
+        <p>© {new Date().getFullYear()} Dr. Vitor Negreiro Leão. CRM-GO 22572 • RQE 16089</p>
       </footer>
 
       <a href={whatsappClinica} target="_blank" rel="noopener noreferrer" className="whatsapp-float" aria-label="Agende pelo WhatsApp">
