@@ -70,14 +70,15 @@ function App() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="badge">Infiltração guiada por ultrassom • Posse-GO</div>
-              <h1>Tratamento da dor no joelho com precisão: infiltração guiada por ultrassom, quando indicada.</h1>
-              <p>Avaliação especializada, ultrassom no consultório e um plano de acompanhamento individualizado — no joelho e em outras articulações.</p>
+              <div className="badge">Atendimento em Posse-GO</div>
+              <h1>Dor no joelho? Vamos entender o que pode estar por trás.</h1>
+              <p>Quando a dor começa a mudar o jeito como você anda, sobe escadas ou faz o que gosta, vale conversar sobre isso. Na consulta, vamos olhar para o joelho e para o que mais pode estar contribuindo para a dor.</p>
 
               <div className="actions">
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  <MessageCircle size={18} /> Agendar avaliação pelo WhatsApp
+                  <MessageCircle size={18} /> Quero agendar uma consulta
                 </a>
+                <a href="#como-funciona" className="btn btn-outline-light">Conheça o atendimento</a>
               </div>
 
               <div className="hero-trust">
@@ -123,7 +124,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section dark-section">
+        <section id="como-funciona" className="section dark-section">
           <div className="container">
             <p className="section-kicker gold">Como funciona</p>
             <h2>Da avaliação ao acompanhamento do seu caso.</h2>

@@ -39,6 +39,10 @@
 .lp .hero-copy > p { color: rgba(255,255,255,.80); }
 .lp .badge { background: rgba(255,255,255,.07); border-color: rgba(176,141,87,.55); color: var(--gold); }
 .lp .hero-trust span { color: rgba(255,255,255,.82); }
+.lp .btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.38); }
+.lp .btn-outline-light:hover { background: rgba(255,255,255,.08); }
+.lp .btn-outline-light:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.lp #como-funciona { scroll-margin-top: 72px; }
 .lp .hero-photo-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 28px 70px rgba(0,0,0,.35); }
 /* Título menor que o do site: o botão precisa caber na primeira tela */
 .lp h1 { font-size: clamp(32px, 4.4vw, 50px); letter-spacing: -.045em; line-height: 1.02; }
